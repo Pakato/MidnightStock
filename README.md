@@ -1,58 +1,74 @@
 # MidnightStock
 
-Addon para WoW Retail 12.1.7 e Auctionator 361. Mantém uma Shopping List com o que falta comprar. Não faz compras, não envia correio e não movimenta itens.
+## Overview
 
-## Instalação
+MidnightStock helps you restock consumables for raids and Mythic+ in WoW Retail. Set your targets per character, then open the bank to update your Auctionator shopping list with exactly what’s missing from your bags, personal bank, and Warband Bank.
 
-Baixe o arquivo `MidnightStock-v1.8.4.zip` em [Releases](https://github.com/Pakato/MidnightStock/releases/latest) e extraia em `World of Warcraft/_retail_/Interface/AddOns/`. Confira se o arquivo `MidnightStock/MidnightStock.toc` está diretamente nessa pasta do addon. Instale o Auctionator separadamente para usar a lista de compras.
+## Installation
 
-## Primeira utilização
+1. Download the **MidnightStock** ZIP from the [latest release](https://github.com/Pakato/MidnightStock/releases/latest).
+2. Extract it into `World of Warcraft/_retail_/Interface/AddOns/`. The addon file should be at `AddOns/MidnightStock/MidnightStock.toc`.
+3. Install **Auctionator** separately to enable shopping lists. Make sure both addons are enabled on the character selection screen. If MidnightStock doesn’t appear, restart WoW.
 
-Em Settings, escolha a cor de destaque, ajuste a escala entre 70% e 130% e controle o botão do minimapa. Clique no valor da escala para voltar a 100%. Essas opções valem para o MidnightStock em toda a conta e não alteram o tema global do EllesmereUI.
+This guide covers MidnightStock 1.8.4 for WoW Retail 12.1.7 with Auctionator 361.
 
-Em `/mstock settings`, escolha Automático (WoW), English, Português (Brasil) ou Español. A opção automática segue o idioma do cliente e usa inglês para outros idiomas. A escolha é imediata e compartilhada por toda a conta. Nomes de itens, sets e comandos não são traduzidos.
+## Your first shopping list
 
-O tema acompanha o EllesmereUI quando a integração está habilitada em Blizzard Skins+ → Window Skins → Third-Party Addons → MidnightStock. Sem a integração, a janela usa o estilo do WoW.
+1. Type `/mstock` to review the **Default** set. It comes with [ten raid consumables](#default-consumables). Adjust **Target** and **Reserve**, then click **Save**.
+2. Open the bank and let the Warband tabs load. Use `/mstock status` to check your counts.
+3. At the Auction House, open **Auctionator → Shopping** and select **MidnightStock**. If that name was already in use, look for **MidnightStock 2** or the next available number.
+4. Buy what you need and collect it from your mailbox. MidnightStock counts purchases once they reach your bags.
 
-1. Com o Auctionator habilitado, entre no jogo e confirme que MidnightStock está ativo em AddOns. Se o WoW já estava aberto durante a instalação e o addon não aparecer, reinicie o cliente.
-2. Use `/mstock` para escolher um set e ajustar as quantidades. O set Default começa com os dez consumíveis originais.
-3. Abra o banco e aguarde a atualização das bolsas e das abas da Warband. Confira com `/mstock status`.
-4. Abra Auction House → Auctionator → Shopping e selecione MidnightStock. Se já existia uma lista com esse nome na primeira utilização, procure MidnightStock 2 ou o próximo nome disponível.
-5. Depois da compra, retire os itens do correio. As quantidades são atualizadas quando os itens chegam às bolsas. O addon não conta compras em trânsito.
+MidnightStock manages one shopping list for the character you’re playing. Keep unrelated purchases on a separate list because the next update replaces manual edits. MidnightStock leaves purchases, mail collection, and item transfers to you.
 
-## Sets
+## Sets and character assignments
 
-Para excluir um set da conta, selecione-o em **Sets**, clique em **Excluir set** no rodapé e confirme. Isso remove as atribuições de todos os personagens. O Default pode ser desmarcado em **Assignments**, mas não pode ser excluído.
+Use **Sets** to create a shared list of items and quantities. For example, keep your usual flasks and potions in **Default** and create a second set for supplies you only use when tanking.
 
-Abra **Assignments** ou use `/mstock assignments`. Cada personagem começa com Default marcado. Use o menu Sets na linha do personagem para marcar ou desmarcar qualquer combinação, inclusive Default. A escolha é salva imediatamente. Sem sets, a lista gerenciada fica vazia quando esse personagem está conectado. Alterar um alt deixa a lista do personagem atual intacta. Personagens aparecem após o primeiro login com o addon.
+- **Edit a set.** Enter an item ID, paste an item link, or drag an item from your bags. **Remove** takes an item out of the set. **Save** applies changes to everyone using that set. **Undo** discards pending edits.
+- **Activate a set.** Creating, duplicating, or editing a set leaves your active selection unchanged. Click **Activate** or **Deactivate** for your current character. The panel header and minimap tooltip show which sets are active.
+- **Manage alts.** Open **Assignments** to select any combination of sets for each character. Characters appear after their first login with MidnightStock enabled. New characters start with **Default** checked. Clear all sets to empty the managed list when playing that character. Assignments save immediately.
+- **Restore or delete.** When editing **Default**, click **Restore list** and then **Save** to restore the original ten items and quantities. You can deactivate Default at any time. For other sets, **Delete set** removes the set and its assignments across the account after confirmation.
 
-Na aba **Sets**, Ativar e Desativar afetam o personagem conectado. O texto verde no topo e o ícone do minimapa mostram os sets ativos. O seletor indica qual set está em edição. Criar, duplicar ou selecionar um set para edição não o ativa. Use `/mstock status` para conferir a lista combinada.
+## How quantities are calculated
 
-Adicione por Item ID, link ou arrastando da bolsa. **Remover** retira a linha do set em edição. **Lista padrão** repõe os dez itens e quantidades originais no editor. **Salvar** confirma as alterações para todos os personagens que usam esse set. **Desfazer** descarta edições pendentes.
+**Target** is how many you want to carry. **Reserve** is how many extra you want in stock. If several active sets include the same item ID, MidnightStock takes the highest target and the highest reserve independently. For example, targets of 10 and 15 with reserves of 40 and 20 give a combined target of 15 and a reserve of 40.
 
-Cada Item ID entra uma vez. Se o Default pede 10 e reserva 40, e o extra pede 15 e reserva 20, valem 15 e 40. A coluna Comprar considera apenas os sets ativos. Passe o mouse sobre o ícone do item para ver a meta e reserva combinadas.
+```text
+Buy = max(0, target + reserve − bags − personal bank − Warband Bank)
+```
 
-## Cálculo
+Suppose you want 10 flasks on hand and 40 in reserve. With 3 in your bags, 5 in your personal bank, and 20 in the Warband Bank, you need **22 more**. Moving flasks between those locations keeps the total unchanged. Once you have enough, the item drops off the shopping list.
 
-Comprar = máximo entre zero e (meta pessoal + maior reserva ativa − bolsas − banco pessoal − Warband Bank).
+Only the current character’s targets count. Extra items in your bags also count toward the reserve. Outside the bank, MidnightStock uses the last saved bank counts. Reopen the bank to refresh them after another character changes shared stock.
 
-Por exemplo, para 10 Flasks no personagem e 40 de reserva, com 3 nas bolsas, 5 no banco pessoal e 20 no Warband Bank, a lista pede 22. Mover 3 do banco pessoal para as bolsas não muda a compra. Quando o estoque cobre a meta, o item sai da lista.
+## Settings
 
-A lista acompanha o personagem conectado. Não soma as metas de todos os alts. O excedente nas bolsas também conta para cobrir a reserva. Para manter os itens fisicamente no Warband Bank, use o Lucky's Warband Stockist. Abra o banco de novo se outro personagem tiver alterado o estoque.
+Open `/mstock settings` to choose an accent color, adjust window scale from 70% to 130%, or toggle the minimap button. Click the scale value to reset it to 100%. These settings apply across your account.
 
-## Comandos
+**Automatic (WoW)** follows your game language, with English as the fallback. You can also select English, Brazilian Portuguese, or Spanish. Changing the interface language leaves item names, set names, and commands unchanged.
 
-- `/mstock` abre o painel.
-- `/mstock minimap` alterna a visibilidade do baú no minimapa. Clique esquerdo abre ou fecha o painel, clique direito recalcula o estoque e arrastar muda a posição.
-- `/mstock status` mostra a contagem.
-- `/mstock set 241326 10 40` define 10 unidades pessoais e 40 de reserva para Flask of the Shattered Sun quando estiver em apenas um set ativo. Para itens em vários sets ativos, use o editor.
-- `/mstock sync` recalcula manualmente. Com a Auction House aberta, uma alteração pode iniciar uma busca do Auctionator.
+With EllesmereUI installed, you can manage the optional theme integration under **Blizzard Skins+ → Window Skins → Third-Party Addons → MidnightStock**.
 
-Para evitar interromper buscas e compras, a sincronização automática aguarda o fechamento da Auction House. Não inclua outros itens manualmente na lista gerenciada. O próximo recálculo restaura os itens do MidnightStock. Guarde as compras avulsas numa lista separada.
+## Commands
 
-## Estoque inicial
+| Command | Action |
+| --- | --- |
+| `/mstock` | Open or close the main window. |
+| `/mstock assignments` | Manage active sets for each character. |
+| `/mstock settings` | Open display and language settings. |
+| `/mstock minimap` | Show or hide the minimap button. |
+| `/mstock status` | Show active sets, stock counts, and quantities to buy. |
+| `/mstock set 241326 10 40` | Set a target of 10 and a reserve of 40 for Flask of the Shattered Sun. If the item appears in multiple active sets, use the editor. |
+| `/mstock sync` | Recalculate and update the shopping list immediately, even with the Auction House open. |
 
-| Consumível | Item ID | Pessoal | Reserva |
+Automatic updates wait until you close the Auction House to avoid interrupting a search or purchase. A manual sync can start a new Auctionator search.
+
+Left-click the minimap button to toggle the window, right-click to recalculate, or drag to reposition it.
+
+## Default consumables
+
+| Consumable | Item ID | Target | Reserve |
 |---|---:|---:|---:|
 | Flask of the Shattered Sun | 241326 | 10 | 40 |
 | Flask of the Blood Knights | 241324 | 10 | 40 |
@@ -65,4 +81,4 @@ Para evitar interromper buscas e compras, a sincronização automática aguarda 
 | Thalassian Phoenix Oil | 243734 | 10 | 50 |
 | Void-Touched Augment Rune | 259085 | 20 | 100 |
 
-Royal Roast e Void-Touched Augment Rune são procurados sem filtro de qualidade. Os demais usam Rank 2. A contagem usa Item ID e não mistura versões Fleeting, Hearty ou de outra qualidade.
+Auctionator searches use Rank 2 for all items above except Royal Roast and Void-Touched Augment Rune, which have no quality filter. Stock counts use item IDs, so variants with different IDs count separately.
