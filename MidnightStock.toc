@@ -1,0 +1,9 @@
+## Interface: 120107, 120105
+## Title: MidnightStock
+## Version: 1.8.4
+## IconTexture: Interface\AddOns\MidnightStock\Icon.tga
+## Notes: Raid supplies and automatic shopping lists for Auctionator.
+## OptionalDeps: Auctionator, LibDBIcon-1.0, EllesmereUI
+## SavedVariables: MidnightStockDB
+
+MidnightStock.lua
